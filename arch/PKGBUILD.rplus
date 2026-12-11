@@ -1,7 +1,7 @@
 # Maintainer: Your name here <your@email.here>
 # To use: makepkg -p PKGBUILD.rplus -si
 pkgname=rakarrack-plus
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Stereo digital effects processor with Jack support (Continuation of rakarrack, fixes & more, git version)"
 arch=('i686' 'x86_64' 'aarch64')

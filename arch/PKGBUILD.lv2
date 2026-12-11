@@ -2,7 +2,7 @@
 # To use: makepkg -p PKGBUILD.lv2 -si
 pkgname=rakarrack-plus-LV2s
 _gitname=rakarrack-plus
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Rakarrack-plus LV2s only - git version)"
 arch=('i686' 'x86_64' 'aarch64')
