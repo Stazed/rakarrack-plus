@@ -2,6 +2,7 @@
 * Copyright (C) 2004, 2005  Mario Lang <mlang@delysid.org>
 *
 * Modified for rakarrack by Josep Andreu
+* Copyright (C) 2017- Stazed
 * Recognizer.h  Recognizer Audio Note definitions
 *
 * This is free software, placed under the terms of the

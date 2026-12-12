@@ -1,11 +1,12 @@
 /*
   ZynAddSubFX - a software synthesizer
 
-  Rakarrack Guitar Effects Processor
+  rakarrack-plus - Audio effects software
 
   InfiniT : Infinitely rising & falling filter effect
   Author:  Ryan Billing (aka Transmogrifox)
   Copyright (C) 2010
+  Copyright (C) 2017- Stazed
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of version 2 of the GNU General Public License

@@ -1,9 +1,10 @@
 /*
-  Rakarrack Guitar FX
+  rakarrack-plus - Audio effects software
 
   Sustainer.C - Simple compressor/sustainer effect with easy interface, minimal controls
   Copyright (C) 2010 Ryan Billing
   Author: Ryan Billing
+  Copyright (C) 2017- Stazed
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of version 3 of the GNU General Public License

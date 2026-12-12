@@ -1,12 +1,13 @@
 
 /*
-  rakarrack - a guitar effects software
+  rakarrack-plus - a guitar effects software
 
  Expander.C  -  Noise Gate Effect
 
   Copyright (C) 2010 Ryan Billing & Josep Andreu
   Author: Ryan Billing & Josep Andreu
   Adapted from swh-plugins Noise Gate by Steve Harris
+  Copyright (C) 2017- Stazed
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of version 2 of the GNU General Public License

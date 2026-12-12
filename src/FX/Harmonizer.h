@@ -1,9 +1,10 @@
 /*
-  rakarrack - a guitar effects software
+  rakarrack-plus - a guitar effects software
 
   Harmonizer.h  -  Harmonizer definitions
   Copyright (C) 2008 Josep Andreu
   Author: Josep Andreu
+  Copyright (C) 2017- Stazed
 
   Using Stephan M. Bernsee smbPitchShifter engine.
 

@@ -1,9 +1,10 @@
 /*
-  rakarrack - a guitar effects software
+  rakarrack-plus - a guitar effects software
 
   Shifter.C  -  Shifter
   Copyright (C) 2008-2010 Josep Andreu
   Author: Josep Andreu
+  Copyright (C) 2017- Stazed
 
   Using Stephan M. Bernsee smbPtichShifter engine.
 

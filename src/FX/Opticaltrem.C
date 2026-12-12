@@ -1,10 +1,11 @@
 /*
-  rakarrack - a guitar effects software
+  rakarrack-plus - a guitar effects software
 
  Opticaltrem.C  -  Optical tremolo effect
 
   Copyright (C) 2008-2010 Ryan Billing
   Author: Josep Andreu
+  Copyright (C) 2017- Stazed
 
 
  This program is free software; you can redistribute it and/or modify

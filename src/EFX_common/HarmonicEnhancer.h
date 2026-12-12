@@ -3,6 +3,8 @@
 
     HarmEnhancer.h  - headers.
     Copyright (C) 2008-2010 Josep Andreu
+    Copyright (C) 2017- Stazed
+
     Author: Josep Andreu
 
     Based on Steve Harris LADSPA harmonic

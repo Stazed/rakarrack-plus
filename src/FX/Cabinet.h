@@ -1,9 +1,10 @@
 /*
-  Rakarrack
+  Rakarrack-plus
 
   Cabinet.C - eq curves to approximate a guitar cabinet
   Copyright (C) 2015 Spencer Jackson
   Author: Spencer Jackson
+  Copyright (C) 2017- Stazed
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of version 2 of the GNU General Public License

@@ -8,6 +8,7 @@
   Modified for rakarrack by Josep Andreu and Ryan Billing
 
   Further modified for rakarrack by Ryan Billing (Transmogrifox) to model Analog Phaser behavior 2009
+  Copyright (C) 2017- Stazed
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of version 2 of the GNU General Public License

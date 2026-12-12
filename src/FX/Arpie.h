@@ -6,6 +6,7 @@
   Modified for rakarrack by Josep Andreu
 
   Arpeggiated Echo by Ryan Billing (a.k.a. Transmogrifox)
+  Copyright (C) 2017- Stazed
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of version 2 of the GNU General Public License

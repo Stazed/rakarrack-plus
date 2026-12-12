@@ -3,6 +3,7 @@
   Copyright (C) 2002-2005 Nasca Octavian Paul
   Based on valve Steve Harris LADSPA plugin.
   Valve.h - Distorsion Effect
+  Copyright (C) 2017- Stazed
 
   Modified and adapted to rakarrack by Josep Andreu.
 

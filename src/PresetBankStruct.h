@@ -1,5 +1,5 @@
 /*
-
+  Copyright (C) 2017- Stazed
   PresetBankStruct.h
 
   This program is free software; you can redistribute it and/or modify

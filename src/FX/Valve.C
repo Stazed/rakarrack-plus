@@ -1,8 +1,9 @@
 /*
-  Rakarrack Audio FX
+  rakarrack-plus - Audio effects software
   Valve DSP Code based Steve Harris valve LADSPA plugin(swh-plugins).
   ZynAddSubFX effect structure - Copyright (C) 2002-2005 Nasca Octavian Paul
   Modified and adapted for rakarrack by Josep Andreu
+  Copyright (C) 2017- Stazed
 
   Valve.C - Distorsion effect
 

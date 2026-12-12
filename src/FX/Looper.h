@@ -4,6 +4,7 @@
   Looper.h - Looper Effect
   Copyright (C) 2002-2005 Nasca Octavian Paul
   Author: Nasca Octavian Paul
+  Copyright (C) 2017- Stazed
 
   Modified for rakarrack by Ryan Billing & Josep Andreu
   Reverse Echo by Transmogrifox

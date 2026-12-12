@@ -1,8 +1,9 @@
 /*
-  Rakarrack Audio FX
+  rakarrack-plus - Audio effects software
   Ring DSP Code based on "(author)" LADSPA plugin(swh-plugins).
   ZynAddSubFX effect structure - Copyright (C) 2002-2005 Nasca Octavian Paul
   Modified and adapted for rakarrack by Josep Andreu
+  Copyright (C) 2017- Stazed
 
   Ring.C - Ring Modulator effect
 

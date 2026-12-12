@@ -13,6 +13,7 @@
   Author: Nasca Octavian Paul
 
   Modified for rakarrack by Josep Andreu
+  Copyright (C) 2017- Stazed
 
   DSP analog modeling theory & practice largely influenced by various CCRMA publications, particularly works by Julius O. Smith.
   ////////////////////

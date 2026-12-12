@@ -1,11 +1,13 @@
 /*
-  rakarrack - a guitar effects software
+  rakarrack-plus - a guitar effects software
 
  Compressor.C  -  Compressor Effect
  Based on artscompressor.cc by Matthias Kretz <kretz@kde.org>
  Stefan Westerfeld <stefan@space.twc.de>
 
   Copyright (C) 2008-2010 Josep Andreu
+  Copyright (C) 2017- Stazed
+
   Author: Josep Andreu
 
         Patches:

@@ -4,6 +4,7 @@
   Looper.C - Looper effect
   Copyright (C) 2002-2005 Nasca Octavian Paul
   Author: Nasca Octavian Paul
+  Copyright (C) 2017- Stazed
 
   Modified for rakarrack by Josep Andreu
   Reverse Looper effect by Transmogrifox

@@ -1,6 +1,7 @@
 /*
 Cubic Sine Approximation based upon a modified Taylor Series Expansion
 Author: Ryan Billing (C) 2010
+Copyright (C) 2017- Stazed
 
 This is unlicensed.  Do whatever you want with but use at your own disgression.
 The author makes no guarantee of its suitability for any purpose.

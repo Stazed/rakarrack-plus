@@ -1,6 +1,6 @@
 /* tuneit.c -- Detect fundamental frequency of a sound
  * Copyright (C) 2004, 2005  Mario Lang <mlang@delysid.org>
- *
+ * Copyright (C) 2017- Stazed
  * Modified for rakarrack by Daniel Vidal & Josep Andreu
  * Tuner.C Tuner class
  * This is free software, placed under the terms of the
