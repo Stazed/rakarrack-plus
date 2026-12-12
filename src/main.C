@@ -1,9 +1,10 @@
 /*
-  rakarrack - audio effects software
+  rakarrack-plus - audio effects software
 
   main.C  -  Main file of the organ
   Copyright (C) 2008-2010 Josep Andreu
   Author: Josep Andreu & Douglas McClendon
+  Copyright (C) 2017- Stazed
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of version 2 of the GNU General Public License
@@ -247,7 +248,13 @@ main(int argc, char *argv[])
     fprintf
         (
             stderr,
-            "\n%s %s - Copyright (c) Josep Andreu - Ryan Billing - Douglas McClendon - Arnout Engelen\n",
+            "Copyright (C) 2008-2016 Josep Andreu - Ryan Billing - Douglas McClendon - Arnout Engelen (as Rakarrack)"
+        );
+
+    fprintf
+        (
+            stderr,
+            "\nCopyright (C) 2017- Stazed, (as %s), version %s\n",
             PACKAGE, VERSION
         );
 
