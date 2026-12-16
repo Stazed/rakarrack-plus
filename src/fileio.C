@@ -24,6 +24,7 @@
 #include <errno.h>
 #include <algorithm>    // std::remove
 #include <fstream>
+#include <sys/wait.h>   // waitpid
 #include "process.h"
 #include "strlcpy.h"
 #include <FL/fl_ask.H> // for error pop up
@@ -2436,27 +2437,62 @@ RKR::CheckOldBank(const std::string &filename)
 void
 RKR::ConvertOldFile(const std::string &filename)
 {
-    char buff[255];
-    memset(buff, 0, sizeof (buff));
-    snprintf(buff, sizeof(buff), "rakconvert -c '%s'", filename.c_str());
-    
-    if (system(buff) == -1)
-    {
+    pid_t pid = fork();
+
+    if (pid == -1) {
         Handle_Message(24);
+        return;
+    }
+
+    if (pid == 0) {
+        // Child process
+        char *args[] = {
+            (char*)"rakconvert", 
+            (char*)"-c", 
+            (char*)filename.c_str(), 
+            NULL
+        };
+        execvp(args[0], args);
+        
+        // If execvp returns, it failed
+        _exit(127);
+    } else {
+        // Parent process: wait for the conversion to complete
+        int status;
+        if (waitpid(pid, &status, 0) == -1 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+            Handle_Message(24);
+        }
     }
 }
 
 void
 RKR::convert_reverb_file(const std::string &filename)
 {
-    char buff[255];
-    memset(buff, 0, sizeof (buff));
-    snprintf(buff, sizeof(buff), "rakverb -i '%s'", filename.c_str());
-    printf("%s\n", buff);
-    
-    if (system(buff) == -1)
-    {
+    printf("Executing: rakverb -i %s\n", filename.c_str());
+
+    pid_t pid = fork();
+
+    if (pid == -1) {
         Handle_Message(25);
+        return;
+    }
+
+    if (pid == 0) {
+        // Child process
+        char *args[] = {
+            (char*)"rakverb", 
+            (char*)"-i", 
+            (char*)filename.c_str(), 
+            NULL
+        };
+        execvp(args[0], args);
+        _exit(127);
+    } else {
+        // Parent process
+        int status;
+        if (waitpid(pid, &status, 0) == -1 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+            Handle_Message(25);
+        }
     }
 }
 
@@ -2526,7 +2562,6 @@ RKR::delete_insert_preset(int num, const std::string &name)
     FILE *fn;
     FILE *fs;
     int eff = 0;
-    char orden[1024];
     char tempfile[256];
     char tempfile2[256];
     char buf[256];
@@ -2534,7 +2569,6 @@ RKR::delete_insert_preset(int num, const std::string &name)
     char *sbuf;
     memset(tempfile, 0, sizeof (tempfile));
     memset(tempfile2, 0, sizeof (tempfile2));
-    memset(orden, 0, sizeof (orden));
 
     snprintf(tempfile, sizeof(tempfile), "%s", insert_preset_location.c_str());
 
@@ -2567,9 +2601,7 @@ RKR::delete_insert_preset(int num, const std::string &name)
 
     fclose(fs);
 
-    snprintf(orden, sizeof(orden), "mv %s %s\n", tempfile2, tempfile);
-
-    if (system(orden) == -1)
+    if (rename(tempfile2, tempfile) != 0)
     {
         Handle_Message(26);
     }
