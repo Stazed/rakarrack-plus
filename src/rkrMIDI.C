@@ -27,6 +27,7 @@
 #include "strlcpy.h"
 #include <FL/fl_ask.H>  // for error pop up
 #include <FL/Fl_Preferences.H>
+#include <sys/wait.h>   // waitpid
 
 #ifdef RKR_PLUS_LV2
 #include <lv2/lv2plug.in/ns/ext/midi/midi.h>
@@ -1096,17 +1097,37 @@ RKR::conectaaconnect()
 {
     if (strlen(Config.MID) != 0)
     {
-        char tempi[128];
-        memset(tempi, 0, sizeof (tempi));
-        snprintf(tempi, sizeof(tempi), "aconnect %d:%d  %d:%d", Ccin, Pcin, Cyoin, Pyoin);
-        
-        if (system(tempi) == -1)
-        {
+        char src[32], snk[32];
+        snprintf(src, sizeof(src), "%d:%d", Ccin, Pcin);
+        snprintf(snk, sizeof(snk), "%d:%d", Cyoin, Pyoin);
+
+        pid_t pid = fork();
+
+        if (pid == -1) {
             Handle_Message(29);
+            return;
         }
-        else
-            IsCoIn = 1;
-    }
+
+        if (pid == 0) {
+            // Child process
+            char *args[] = {
+                (char*)"aconnect", 
+                src, 
+                snk, 
+                NULL
+            };
+            execvp(args[0], args);
+            _exit(127);
+        } else {
+            // Parent process
+            int status;
+            if (waitpid(pid, &status, 0) == -1 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+                Handle_Message(29);
+            } else {
+                IsCoIn = 1;
+            }
+        }
+     }
 }
 
 void
@@ -1114,16 +1135,58 @@ RKR::disconectaaconnect()
 {
     if (strlen(Config.MID) != 0)
     {
-        char tempi[128];
-        memset(tempi, 0, sizeof (tempi));
-        snprintf(tempi, sizeof(tempi), "aconnect -d %d:%d  %d:%d", Ccin, Pcin, Cyoin, Pyoin);
-        if (system(tempi) == -1)
-        {
+        char src[32], snk[32];
+        snprintf(src, sizeof(src), "%d:%d", Ccin, Pcin);
+        snprintf(snk, sizeof(snk), "%d:%d", Cyoin, Pyoin);
+
+        int pipefd[2];
+        if (pipe(pipefd) == -1) {
             Handle_Message(29);
+            return;
         }
-        else
-            IsCoIn = 0;
-    }
+
+        pid_t pid = fork();
+        if (pid == -1) {
+            close(pipefd[0]);
+            close(pipefd[1]);
+            Handle_Message(29);
+            return;
+        }
+
+        if (pid == 0) {
+            // Child process: Redirect stdout and stderr to the pipe
+            close(pipefd[0]); // Close unused read end
+            dup2(pipefd[1], STDOUT_FILENO);
+            dup2(pipefd[1], STDERR_FILENO);
+            close(pipefd[1]); // Close original write end
+
+            char *args[] = { (char*)"aconnect", (char*)"-d", src, snk, NULL };
+            execvp(args[0], args);
+            _exit(127);
+        } else {
+            // Parent process
+            close(pipefd[1]); // Close unused write end
+
+            char output[256];
+            memset(output, 0, sizeof(output));
+            ssize_t bytesRead = read(pipefd[0], output, sizeof(output) - 1);
+            close(pipefd[0]);
+
+            int status;
+            waitpid(pid, &status, 0);
+
+            if (bytesRead > 0 && strstr(output, "No subscription is found")) {
+                // Specific case: nothing to disconnect is effectively a success
+                IsCoIn = 0;
+            } else if (WIFEXITED(status) && WEXITSTATUS(status) == 0) {
+                // Normal success
+                IsCoIn = 0;
+            } else {
+                // Real error
+                Handle_Message(29);
+            }
+        }
+     }
 }
 
 #ifndef RKR_PLUS_LV2
