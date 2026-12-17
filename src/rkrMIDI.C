@@ -27,7 +27,8 @@
 #include "strlcpy.h"
 #include <FL/fl_ask.H>  // for error pop up
 #include <FL/Fl_Preferences.H>
-#include <sys/wait.h>   // waitpid
+#include <sys/wait.h>   // waitpid()
+#include <unistd.h>     // fork(), _exit(), execvp()
 
 #ifdef RKR_PLUS_LV2
 #include <lv2/lv2plug.in/ns/ext/midi/midi.h>

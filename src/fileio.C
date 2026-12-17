@@ -25,9 +25,10 @@
 #include <algorithm>    // std::remove
 #include <fstream>
 #include <sys/wait.h>   // waitpid
+#include <unistd.h>     // fork(), _exit(), execvp()
 #include "process.h"
 #include "strlcpy.h"
-#include <FL/fl_ask.H> // for error pop up
+#include <FL/fl_ask.H>  // for error pop up
 
 enum
 {
