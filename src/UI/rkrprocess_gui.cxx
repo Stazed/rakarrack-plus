@@ -2358,18 +2358,21 @@ void RKRGUI::MiraConfig()
         // alpha search in RKR_Browser::handle() may need to be adjusted.
         if (t)
         {
-            char *ptr = buffer;
-            if (t & FL_BOLD)
-            {
-                *ptr++ = '@';
-                *ptr++ = 'b';
+            size_t used = 0;
+
+            if (t & FL_BOLD) {
+                buffer[used++] = '@';
+                buffer[used++] = 'b';
             }
-            if (t & FL_ITALIC)
-            {
-                *ptr++ = '@';
-                *ptr++ = 'i';
+            if (t & FL_ITALIC) {
+                buffer[used++] = '@';
+                buffer[used++] = 'i';
             }
-            strcpy(ptr, name);
+
+            buffer[used] = '\0';
+
+            snprintf(buffer + used, sizeof(buffer) - used, "%s", name);
+
             name = buffer;
         }
 #else // this is neat, but really slow on some X servers:
