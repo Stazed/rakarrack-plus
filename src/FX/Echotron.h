@@ -174,7 +174,7 @@ public:
     char *get_file_name() {return File.Filename;};
     void set_user_files(const std::vector<User_Files> &dly_files){DLY_Files = dly_files;};
 
-    char Filename[128];
+    char Filename[FILENAME_SIZE];
     DlyFile File;
     int error;
 

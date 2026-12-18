@@ -86,7 +86,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
         else if (eff == EFX_CONVOLOTRON)
         {
             char *cfilename;
-            cfilename = (char *) malloc(sizeof (char) * 128);
+            cfilename = (char *) malloc(sizeof (char) * FILENAME_SIZE);
 
             if(cfilename == NULL)
             {
@@ -94,7 +94,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
                 goto ERROR_QUIT;
             }
 
-            memset(cfilename, 0, sizeof (char) * 128);
+            memset(cfilename, 0, sizeof (char) * FILENAME_SIZE);
             while (fgets(buf, sizeof buf, fn) != NULL)
             {
                 sbuf = buf;
@@ -116,8 +116,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
 
             if (filename != NULL)
             {
-                memset(filename, 0, sizeof (*filename));
-                strcpy(filename, cfilename);
+                snprintf(filename, FILENAME_SIZE, "%s", cfilename);
             }
             
             free(cfilename);
@@ -125,7 +124,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
         else if (eff == EFX_REVERBTRON)
         {
             char *cfilename;
-            cfilename = (char *) malloc(sizeof (char) * 128);
+            cfilename = (char *) malloc(sizeof (char) * FILENAME_SIZE);
 
             if(cfilename == NULL)
             {
@@ -133,7 +132,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
                 goto ERROR_QUIT;
             }
 
-            memset(cfilename, 0, sizeof (char) * 128);
+            memset(cfilename, 0, sizeof (char) * FILENAME_SIZE);
             while (fgets(buf, sizeof buf, fn) != NULL)
             {
                 sbuf = buf;
@@ -154,8 +153,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
 
             if (filename != NULL)
             {
-                memset(filename, 0, sizeof (*filename));
-                strcpy(filename, cfilename);
+                snprintf(filename, FILENAME_SIZE, "%s", cfilename);
             }
             
             free(cfilename);
@@ -163,7 +161,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
         else if (eff == EFX_ECHOTRON)
         {
             char *cfilename;
-            cfilename = (char *) malloc(sizeof (char) * 128);
+            cfilename = (char *) malloc(sizeof (char) * FILENAME_SIZE);
 
             if(cfilename == NULL)
             {
@@ -171,7 +169,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
                 goto ERROR_QUIT;
             }
 
-            memset(cfilename, 0, sizeof (char) * 128);
+            memset(cfilename, 0, sizeof (char) * FILENAME_SIZE);
             while (fgets(buf, sizeof buf, fn) != NULL)
             {
                 sbuf = buf;
@@ -194,8 +192,7 @@ FPreset::ReadPreset(int eff, int num, int pdata[], char *filename)
 
             if (filename != NULL)
             {
-                memset(filename, 0, sizeof (*filename));
-                strcpy(filename, cfilename);
+                snprintf(filename, FILENAME_SIZE, "%s", cfilename);
             }
             
             free(cfilename);

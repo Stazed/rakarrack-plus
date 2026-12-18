@@ -93,7 +93,7 @@ public:
     std::vector<int> save_parameters();
     void reset_parameters(std::vector<int> parameters);
 
-    char Filename[128];
+    char Filename[FILENAME_SIZE];
 
 private:
 

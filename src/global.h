@@ -188,6 +188,7 @@ std::string NTS ( T Number )
 #define MAX_PDATA_SIZE 50
 #define USERFILE 100    // used by Convolotron, Echotron, Reverbtron to indicate user file in setfile()
 #define JACK_RINGBUFFER_SIZE 16384 // Default size for ringbuffer
+#define FILENAME_SIZE 128   // For Convolotron, Echotron, Reverbtron user files
 
 typedef union {
     float f;
