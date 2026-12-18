@@ -248,6 +248,7 @@ endif(BUILD_RPLUS_STANDALONE OR BUILD_RPLUS_LV2)
 if (BUILD_FOR_DEBUG)
     set (CMAKE_BUILD_TYPE "Debug")
     set (CMAKE_CXX_FLAGS_DEBUG ${BuildOptionsDebug})
+    add_definitions(-D'RESAMPLE_DEBUG=1')
 else (BUILD_FOR_DEBUG)
     set (CMAKE_BUILD_TYPE "Release")
 

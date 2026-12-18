@@ -33,8 +33,8 @@
 static inline double dabs(double x) { return x < 0.0 ? -x : x; }
 
 // Debug logging / asserts for unexpected ratios.
-// Enabled in debug builds (no NDEBUG) or if RESAMPLE_DEBUG is defined.
-#if !defined(NDEBUG) || defined(RESAMPLE_DEBUG)
+// Enabled in debug builds if RESAMPLE_DEBUG is defined.
+#if defined(RESAMPLE_DEBUG)
   #define RESAMPLE_ZITA_DEBUG 1
 #else
   #define RESAMPLE_ZITA_DEBUG 0
