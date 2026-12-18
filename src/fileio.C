@@ -486,7 +486,12 @@ RKR::rkr_save_state(std::string &s_buf)
         }
         else
         {
-            s_buf += getenv("USER");
+            const char* user = std::getenv("USER");
+            if (user == NULL)
+            {
+                Handle_Message(54, "Environmental variable 'USER' is not set.");
+            }
+            s_buf += user ? user : "";
             s_buf += "\n";
         }
     }
@@ -2574,8 +2579,17 @@ RKR::delete_insert_preset(int num, const std::string &name)
     snprintf(tempfile, sizeof(tempfile), "%s", insert_preset_location.c_str());
 
     if ((fs = fopen(tempfile, "r")) == NULL) return;
-
-    snprintf(tempfile2, sizeof(tempfile2), "%s%s", getenv("HOME"), "/.rkrtemp");
+    
+    const char *home = getenv("HOME");
+    if (home == NULL)
+    {
+        Handle_Message(53, "Environment variable 'HOME' is not set");
+        fclose(fs);
+        return;
+    } else
+    {
+        snprintf(tempfile2, sizeof tempfile2, "%s/.rkrtemp", home);
+    }
 
     if ((fn = fopen(tempfile2, "w")) != NULL)
     {

@@ -196,7 +196,15 @@ void RKRGUI::cb_ImportPresets_i(Fl_Menu_*, void*) {
   // Set the file chooser to the previous hidden file
       char tempfile[256];
       memset(tempfile, 0, sizeof (tempfile));
-      snprintf(tempfile, sizeof(tempfile), "%s%s", getenv("HOME"), "/.rkrintpreset");
+
+      const char *home = getenv("HOME");
+      if (home == NULL)
+      {
+          m_process->Handle_Message(55, "Environment variable 'HOME' is not set");
+          return;
+      }
+
+      snprintf(tempfile, sizeof(tempfile), "%s%s", home, "/.rkrintpreset");
 
       m_process->Shut_Off_Below_Mouse = 1;
       char *filename = fl_file_chooser("Import Inserted Presets:","(*)", tempfile,0);

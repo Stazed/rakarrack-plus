@@ -1,5 +1,5 @@
 # data file for the Fltk User Interface Designer (fluid)
-version 1.0404
+version 1.0405
 header_name {.h}
 code_name {.cxx}
 decl {\#include "../process.h"} {public local
@@ -379,7 +379,7 @@ If efx_always_active is not checked, then the actual is randomly generated.} pri
         global_gui_show = CONST_GUI_HIDE;
     }
 \#endif} open selected
-      xywh {977 236 800 600} type Double box DOWN_BOX color 0 resizable size_range {320 240 3200 2400} visible
+      xywh {1077 88 800 600} type Double box DOWN_BOX color 0 resizable size_range {320 240 3200 2400} visible
     } {
       Fl_Box fondo {
         xywh {1 1 800 600} align 112
@@ -513,7 +513,15 @@ If efx_always_active is not checked, then the actual is randomly generated.} pri
             callback {// Set the file chooser to the previous hidden file
     char tempfile[256];
     memset(tempfile, 0, sizeof (tempfile));
-    snprintf(tempfile, sizeof(tempfile), "%s%s", getenv("HOME"), "/.rkrintpreset");
+
+    const char *home = getenv("HOME");
+    if (home == NULL)
+    {
+        m_process->Handle_Message(55, "Environment variable 'HOME' is not set");
+        return;
+    }
+
+    snprintf(tempfile, sizeof(tempfile), "%s%s", home, "/.rkrintpreset");
 
     m_process->Shut_Off_Below_Mouse = 1;
     char *filename = fl_file_chooser("Import Inserted Presets:","(*)", tempfile,0);

@@ -301,6 +301,24 @@ RKR::Handle_Message(int num, std::string strMessage)
             snprintf(error_msg, sizeof(error_msg), "An error occurred in thread: %s\n", strMessage.c_str());
         }
             break;
+        case 53:
+        {
+            snprintf(error_msg, sizeof(error_msg), "An error deleting preset: %s\n", strMessage.c_str());
+            message_type = 0;
+        }
+            break;
+        case 54:
+        {
+            snprintf(error_msg, sizeof(error_msg), "A warning in state save: %s\n", strMessage.c_str());
+            message_type = 0;
+        }
+            break;
+        case 55:
+        {
+            snprintf(error_msg, sizeof(error_msg), "An error in import presets: %s\n", strMessage.c_str());
+            message_type = 0;
+        }
+            break;
     }
 
     Message(message_type, meslabel, error_msg);
