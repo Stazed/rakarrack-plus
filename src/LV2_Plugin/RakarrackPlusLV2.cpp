@@ -499,14 +499,14 @@ LV2_State_Status stateSave(LV2_Handle h,
     // suppress warnings - may use later
 
     std::string str;
-
+    
     plug->rkrplus->rkr_save_state(str);
     int sz = plug->rkrplus->LV2_save_preferences(str);
     char *data = new char[sz]; // Allocate memory
-    strcpy(data, str.c_str()); // Copy the string
+    snprintf(data, sz, "%s", str.c_str()); // Copy the string
 
     store(handle, plug->URIDs.rkrplus_state_id, data, sz, plug->URIDs.atom_string_id, LV2_STATE_IS_POD | LV2_STATE_IS_PORTABLE);
-    delete[] data; // Deallocate the memory
+    delete[] data; // De-allocate the memory
 
     return LV2_STATE_SUCCESS;
 }
