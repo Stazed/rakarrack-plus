@@ -2579,7 +2579,7 @@ RKR::delete_insert_preset(int num, const std::string &name)
     snprintf(tempfile, sizeof(tempfile), "%s", insert_preset_location.c_str());
 
     if ((fs = fopen(tempfile, "r")) == NULL) return;
-    
+
     const char *home = getenv("HOME");
     if (home == NULL)
     {
