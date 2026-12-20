@@ -51,20 +51,20 @@ enum Chorus_Index
     Chorus_Intense
 };
 
-static const char *chorus_parameters[] = 
+static const std::string chorus_parameters[] = 
 {
-    strdup(NTS(Chorus_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Chorus_Pan).c_str()), "Panning",  "PAN", 
-    strdup(NTS(Chorus_LFO_Tempo).c_str()), "Tempo",  "TEMPO", 
-    strdup(NTS(Chorus_LFO_Random).c_str()), "Randomness",  "RND", 
-    strdup(NTS(Chorus_LFO_Type).c_str()), "LFO Type",  "TYPE", 
-    strdup(NTS(Chorus_LFO_Stereo).c_str()), "LFO L/R Delay",  "WIDTH", 
-    strdup(NTS(Chorus_Depth).c_str()), "Depth",  "DEPTH", 
-    strdup(NTS(Chorus_Delay).c_str()), "Delay",  "DELAY", 
-    strdup(NTS(Chorus_Feedback).c_str()), "Feedback",  "FB", 
-    strdup(NTS(Chorus_LR_Cross).c_str()), "Left/Right Crossover",  "LRCR", 
-    strdup(NTS(Chorus_Subtract).c_str()), "Subtract",  "SUB", 
-    strdup(NTS(Chorus_Intense).c_str()), "Intense",  "INTENSE"
+    NTS(Chorus_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Chorus_Pan), "Panning",  "PAN", 
+    NTS(Chorus_LFO_Tempo), "Tempo",  "TEMPO", 
+    NTS(Chorus_LFO_Random), "Randomness",  "RND", 
+    NTS(Chorus_LFO_Type), "LFO Type",  "TYPE", 
+    NTS(Chorus_LFO_Stereo), "LFO L/R Delay",  "WIDTH", 
+    NTS(Chorus_Depth), "Depth",  "DEPTH", 
+    NTS(Chorus_Delay), "Delay",  "DELAY", 
+    NTS(Chorus_Feedback), "Feedback",  "FB", 
+    NTS(Chorus_LR_Cross), "Left/Right Crossover",  "LRCR", 
+    NTS(Chorus_Subtract), "Subtract",  "SUB", 
+    NTS(Chorus_Intense), "Intense",  "INTENSE"
 };
 
 class Chorus :public Effect

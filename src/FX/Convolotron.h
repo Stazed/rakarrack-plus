@@ -51,15 +51,15 @@ enum Convo_Index
     Convo_Feedback
 };
 
-static const char *convo_parameters[] = 
+static const std::string convo_parameters[] = 
 {
-    strdup(NTS(Convo_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Convo_Pan).c_str()), "Pan",  "PAN", 
-    strdup(NTS(Convo_Safe).c_str()), "Safe",  "SAFE", 
-    strdup(NTS(Convo_Length).c_str()), "Length",  "LENGTH", 
-    strdup(NTS(Convo_Damp).c_str()), "Dampening",  "DAMP", 
-    strdup(NTS(Convo_Level).c_str()), "Level",  "LEVEL", 
-    strdup(NTS(Convo_Feedback).c_str()), "Feedback",  "FB"
+    NTS(Convo_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Convo_Pan), "Pan",  "PAN", 
+    NTS(Convo_Safe), "Safe",  "SAFE", 
+    NTS(Convo_Length), "Length",  "LENGTH", 
+    NTS(Convo_Damp), "Dampening",  "DAMP", 
+    NTS(Convo_Level), "Level",  "LEVEL", 
+    NTS(Convo_Feedback), "Feedback",  "FB"
 };
 
 class Convolotron :public Effect

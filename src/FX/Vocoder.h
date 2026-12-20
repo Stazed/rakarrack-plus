@@ -46,15 +46,15 @@ enum Vocoder_Index
     Vocoder_Ring
 };
 
-static const char *vocoder_parameters[] = 
+static const std::string vocoder_parameters[] = 
 {
-    strdup(NTS(Vocoder_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Vocoder_Pan).c_str()), "Pan",  "PAN", 
-    strdup(NTS(Vocoder_Smear).c_str()), "Smear",  "MUF", 
-    strdup(NTS(Vocoder_Q).c_str()), "Q",  "Q", 
-    strdup(NTS(Vocoder_Input).c_str()), "Input Gain",  "INGAIN", 
-    strdup(NTS(Vocoder_Level).c_str()), "Level",  "LEVEL", 
-    strdup(NTS(Vocoder_Ring).c_str()), "Ring Mod. Depth",  "RING"
+    NTS(Vocoder_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Vocoder_Pan), "Pan",  "PAN", 
+    NTS(Vocoder_Smear), "Smear",  "MUF", 
+    NTS(Vocoder_Q), "Q",  "Q", 
+    NTS(Vocoder_Input), "Input Gain",  "INGAIN", 
+    NTS(Vocoder_Level), "Level",  "LEVEL", 
+    NTS(Vocoder_Ring), "Ring Mod. Depth",  "RING"
 };
 
 class Vocoder : public Effect

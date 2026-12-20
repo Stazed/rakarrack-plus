@@ -46,17 +46,17 @@ enum Pan_Index
     Pan_Enable_Extra
 };
 
-static const char *pan_parameters[] = 
+static const std::string pan_parameters[] = 
 {
-    strdup(NTS(Pan_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Pan_Pan).c_str()), "Panning",  "PAN", 
-    strdup(NTS(Pan_LFO_Tempo).c_str()), "Tempo",  "TEMPO", 
-    strdup(NTS(Pan_LFO_Random).c_str()), "Randomness",  "RND", 
-    strdup(NTS(Pan_LFO_Type).c_str()), "LFO Type",  "TYPE", 
-    strdup(NTS(Pan_LFO_Stereo).c_str()), "LFO L/R Delay",  "STDL", 
-    strdup(NTS(Pan_Ex_St_Amt).c_str()), "Extra Stereo Amount",  "EXTRA_AMOUNT", 
-    strdup(NTS(Pan_AutoPan).c_str()), "Autopan",  "AUTO", 
-    strdup(NTS(Pan_Enable_Extra).c_str()), "Extra Stereo Enable",  "EXTRA_ON"
+    NTS(Pan_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Pan_Pan), "Panning",  "PAN", 
+    NTS(Pan_LFO_Tempo), "Tempo",  "TEMPO", 
+    NTS(Pan_LFO_Random), "Randomness",  "RND", 
+    NTS(Pan_LFO_Type), "LFO Type",  "TYPE", 
+    NTS(Pan_LFO_Stereo), "LFO L/R Delay",  "STDL", 
+    NTS(Pan_Ex_St_Amt), "Extra Stereo Amount",  "EXTRA_AMOUNT", 
+    NTS(Pan_AutoPan), "Autopan",  "AUTO", 
+    NTS(Pan_Enable_Extra), "Extra Stereo Enable",  "EXTRA_ON"
 };
 
 class Pan : public Effect

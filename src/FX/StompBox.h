@@ -43,14 +43,14 @@ enum Stomp_Index
     Stomp_Mode
 };
 
-static const char *stomp_parameters[] = 
+static const std::string stomp_parameters[] = 
 {
-    strdup(NTS(Stomp_Level).c_str()), "Level",  "LEVEL", 
-    strdup(NTS(Stomp_Tone).c_str()), "Tone",  "HI", 
-    strdup(NTS(Stomp_Mid).c_str()), "Mid",  "MID", 
-    strdup(NTS(Stomp_Bias).c_str()), "Bias",  "LO", 
-    strdup(NTS(Stomp_Gain).c_str()), "Gain",  "GAIN", 
-    strdup(NTS(Stomp_Mode).c_str()), "Mode",  "MODE"
+    NTS(Stomp_Level), "Level",  "LEVEL", 
+    NTS(Stomp_Tone), "Tone",  "HI", 
+    NTS(Stomp_Mid), "Mid",  "MID", 
+    NTS(Stomp_Bias), "Bias",  "LO", 
+    NTS(Stomp_Gain), "Gain",  "GAIN", 
+    NTS(Stomp_Mode), "Mode",  "MODE"
 };
 
 class StompBox : public Effect

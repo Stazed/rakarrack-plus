@@ -51,19 +51,19 @@ enum Ressol_Index
     Ressol_Hyper
 };
 
-static const char *ressol_parameters[] = 
+static const std::string ressol_parameters[] = 
 {
-    strdup(NTS(Ressol_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Ressol_Distortion).c_str()), "Distort",  "DISTORT", 
-    strdup(NTS(Ressol_LFO_Tempo).c_str()), "Shift",  "SHIFT", 
-    strdup(NTS(Ressol_LFO_Stereo).c_str()), "LFO L/R Delay",  "STDL", 
-    strdup(NTS(Ressol_Width).c_str()), "Width",  "WIDTH", 
-    strdup(NTS(Ressol_Feedback).c_str()), "Feedback",  "FB", 
-    strdup(NTS(Ressol_Stages).c_str()), "Stages",  "STAGES", 
-    strdup(NTS(Ressol_Mismatch).c_str()), "Mismatch",  "MISMATCH", 
-    strdup(NTS(Ressol_Subtract).c_str()), "Subtract",  "SUB", 
-    strdup(NTS(Ressol_Depth).c_str()), "Phase Depth",  "DEPTH", 
-    strdup(NTS(Ressol_Hyper).c_str()), "Hyper",  "HYPER"
+    NTS(Ressol_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Ressol_Distortion), "Distort",  "DISTORT", 
+    NTS(Ressol_LFO_Tempo), "Shift",  "SHIFT", 
+    NTS(Ressol_LFO_Stereo), "LFO L/R Delay",  "STDL", 
+    NTS(Ressol_Width), "Width",  "WIDTH", 
+    NTS(Ressol_Feedback), "Feedback",  "FB", 
+    NTS(Ressol_Stages), "Stages",  "STAGES", 
+    NTS(Ressol_Mismatch), "Mismatch",  "MISMATCH", 
+    NTS(Ressol_Subtract), "Subtract",  "SUB", 
+    NTS(Ressol_Depth), "Phase Depth",  "DEPTH", 
+    NTS(Ressol_Hyper), "Hyper",  "HYPER"
 };
 
 class ResSolution :public Analog_Phaser

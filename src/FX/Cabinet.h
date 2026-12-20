@@ -38,10 +38,10 @@ enum Cabinet_Index
     Cabinet_Gain
 };
 
-static const char *cab_parameters[] = 
+static const std::string cab_parameters[] = 
 {
-    strdup(NTS(Cabinet_Preset_Idx).c_str()), "Preset",  "PRESET",
-    strdup(NTS(Cabinet_Gain).c_str()), "Gain",  "GAIN"
+    NTS(Cabinet_Preset_Idx), "Preset",  "PRESET",
+    NTS(Cabinet_Gain), "Gain",  "GAIN"
 };
 
 class Cabinet :public EQ

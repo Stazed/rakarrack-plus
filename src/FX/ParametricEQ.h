@@ -46,18 +46,18 @@ enum ParametricEQ_Index
     Parametric_Gain         // 9
 };
 
-static const char *eqp_parameters[] = 
+static const std::string eqp_parameters[] = 
 {
-    strdup(NTS(Parametric_Gain).c_str()), "Gain",  "GAIN", 
-    strdup(NTS(Parametric_Low_Freq).c_str()), "Low Frequency",  "LFREQ", 
-    strdup(NTS(Parametric_Low_Gain).c_str()), "Low Gain",  "LGAIN", 
-    strdup(NTS(Parametric_Low_Q).c_str()), "Low Width",  "LQ", 
-    strdup(NTS(Parametric_Mid_Freq).c_str()), "Mid Frequency",  "MFREQ", 
-    strdup(NTS(Parametric_Mid_Gain).c_str()), "Mid Gain",  "MGAIN", 
-    strdup(NTS(Parametric_Mid_Q).c_str()), "Mid Width",  "MQ", 
-    strdup(NTS(Parametric_High_Freq).c_str()), "High Frequency",  "HFREQ", 
-    strdup(NTS(Parametric_High_Gain).c_str()), "High Gain",  "HGAIN", 
-    strdup(NTS(Parametric_High_Q).c_str()), "High Width",  "HQ"
+    NTS(Parametric_Gain), "Gain",  "GAIN", 
+    NTS(Parametric_Low_Freq), "Low Frequency",  "LFREQ", 
+    NTS(Parametric_Low_Gain), "Low Gain",  "LGAIN", 
+    NTS(Parametric_Low_Q), "Low Width",  "LQ", 
+    NTS(Parametric_Mid_Freq), "Mid Frequency",  "MFREQ", 
+    NTS(Parametric_Mid_Gain), "Mid Gain",  "MGAIN", 
+    NTS(Parametric_Mid_Q), "Mid Width",  "MQ", 
+    NTS(Parametric_High_Freq), "High Frequency",  "HFREQ", 
+    NTS(Parametric_High_Gain), "High Gain",  "HGAIN", 
+    NTS(Parametric_High_Q), "High Width",  "HQ"
 };
 
 class ParametricEQ :public EQ

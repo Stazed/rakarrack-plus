@@ -50,15 +50,15 @@ enum Gate_Index
     Gate_Hold
 };
 
-static const char *gate_parameters[] = 
+static const std::string gate_parameters[] = 
 {
-    strdup(NTS(Gate_Threshold).c_str()), "Threshold",  "THRESHOLD", 
-    strdup(NTS(Gate_Range).c_str()), "Range",  "RANGE", 
-    strdup(NTS(Gate_Attack).c_str()), "Attack Time",  "ATTACK", 
-    strdup(NTS(Gate_Release).c_str()), "Release Time",  "RELEASE", 
-    strdup(NTS(Gate_LPF).c_str()), "Lowpass Filter",  "LPF", 
-    strdup(NTS(Gate_HPF).c_str()), "Highpass Filter",  "HPF", 
-    strdup(NTS(Gate_Hold).c_str()), "Hold",  "HOLD"
+    NTS(Gate_Threshold), "Threshold",  "THRESHOLD", 
+    NTS(Gate_Range), "Range",  "RANGE", 
+    NTS(Gate_Attack), "Attack Time",  "ATTACK", 
+    NTS(Gate_Release), "Release Time",  "RELEASE", 
+    NTS(Gate_LPF), "Lowpass Filter",  "LPF", 
+    NTS(Gate_HPF), "Highpass Filter",  "HPF", 
+    NTS(Gate_Hold), "Hold",  "HOLD"
 };
 
 class Gate : public Effect

@@ -50,21 +50,21 @@ enum Music_Index
     Music_Gain_2
 };
 
-static const char *mdel_parameters[] = 
+static const std::string mdel_parameters[] = 
 {
-    strdup(NTS(Music_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Music_Pan_1).c_str()), "Panning 1",  "PAN1", 
-    strdup(NTS(Music_Delay_1).c_str()), "Delay 1",  "DEL1", 
-    strdup(NTS(Music_Del_Offset).c_str()), "Delay Offset",  "OFFS", 
-    strdup(NTS(Music_LR_Cross).c_str()), "Left/Right Crossover",  "LRCr", 
-    strdup(NTS(Music_Feedback_1).c_str()), "Feedback 1",  "FB1", 
-    strdup(NTS(Music_Damp).c_str()), "Damping",  "DAMP", 
-    strdup(NTS(Music_Pan_2).c_str()), "Panning 2",  "PAN2", 
-    strdup(NTS(Music_Delay_2).c_str()), "Delay 2",  "DEL2", 
-    strdup(NTS(Music_Feedback_2).c_str()), "Feedback 2",  "FB2", 
-    strdup(NTS(Music_Tempo).c_str()), "Tempo",  "TEMPO", 
-    strdup(NTS(Music_Gain_1).c_str()), "Gain 1",  "GAIN1", 
-    strdup(NTS(Music_Gain_2).c_str()), "Gain 2",  "GAIN2"
+    NTS(Music_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Music_Pan_1), "Panning 1",  "PAN1", 
+    NTS(Music_Delay_1), "Delay 1",  "DEL1", 
+    NTS(Music_Del_Offset), "Delay Offset",  "OFFS", 
+    NTS(Music_LR_Cross), "Left/Right Crossover",  "LRCr", 
+    NTS(Music_Feedback_1), "Feedback 1",  "FB1", 
+    NTS(Music_Damp), "Damping",  "DAMP", 
+    NTS(Music_Pan_2), "Panning 2",  "PAN2", 
+    NTS(Music_Delay_2), "Delay 2",  "DEL2", 
+    NTS(Music_Feedback_2), "Feedback 2",  "FB2", 
+    NTS(Music_Tempo), "Tempo",  "TEMPO", 
+    NTS(Music_Gain_1), "Gain 1",  "GAIN1", 
+    NTS(Music_Gain_2), "Gain 2",  "GAIN2"
 };
 
 class MusicDelay : public Effect

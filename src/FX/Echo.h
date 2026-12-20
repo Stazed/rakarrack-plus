@@ -49,17 +49,17 @@ enum Echo_Index
     Echo_Direct
 };
 
-static const char *echo_parameters[] = 
+static const std::string echo_parameters[] = 
 {
-    strdup(NTS(Echo_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Echo_Pan).c_str()), "Panning",  "PAN", 
-    strdup(NTS(Echo_Delay).c_str()), "Delay",  "DELAY", 
-    strdup(NTS(Echo_LR_Delay).c_str()), "Left/Right Delay Offset",  "LR_DELAY", 
-    strdup(NTS(Echo_LR_Cross).c_str()), "Left/Right Crossover",  "LRCr", 
-    strdup(NTS(Echo_Feedback).c_str()), "Feedback",  "FEEDBACK", 
-    strdup(NTS(Echo_Damp).c_str()), "Damping",  "DAMP", 
-    strdup(NTS(Echo_Reverse).c_str()), "Reverse",  "REV", 
-    strdup(NTS(Echo_Direct).c_str()), "Direct",  "DIRECT"
+    NTS(Echo_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Echo_Pan), "Panning",  "PAN", 
+    NTS(Echo_Delay), "Delay",  "DELAY", 
+    NTS(Echo_LR_Delay), "Left/Right Delay Offset",  "LR_DELAY", 
+    NTS(Echo_LR_Cross), "Left/Right Crossover",  "LRCr", 
+    NTS(Echo_Feedback), "Feedback",  "FEEDBACK", 
+    NTS(Echo_Damp), "Damping",  "DAMP", 
+    NTS(Echo_Reverse), "Reverse",  "REV", 
+    NTS(Echo_Direct), "Direct",  "DIRECT"
 };
 
 class Echo : public Effect

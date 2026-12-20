@@ -55,18 +55,18 @@ enum Shifter_Index
     Shifter_Whammy
 };
 
-static const char *shift_parameters[] = 
+static const std::string shift_parameters[] = 
 {
-    strdup(NTS(Shifter_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Shifter_Pan).c_str()), "Pan",  "PAN", 
-    strdup(NTS(Shifter_Gain).c_str()), "Gain",  "GAIN", 
-    strdup(NTS(Shifter_Attack).c_str()), "Attack",  "ATACK", 
-    strdup(NTS(Shifter_Decay).c_str()), "Decay",  "DECAY", 
-    strdup(NTS(Shifter_Threshold).c_str()), "Threshold",  "THRESH", 
-    strdup(NTS(Shifter_Interval).c_str()), "Interval",  "INT", 
-    strdup(NTS(Shifter_Shift).c_str()), "Shift Down",  "DN", 
-    strdup(NTS(Shifter_Mode).c_str()), "Mode",  "MODE", 
-    strdup(NTS(Shifter_Whammy).c_str()), "Whammy",  "WHAMMY"
+    NTS(Shifter_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Shifter_Pan), "Pan",  "PAN", 
+    NTS(Shifter_Gain), "Gain",  "GAIN", 
+    NTS(Shifter_Attack), "Attack",  "ATACK", 
+    NTS(Shifter_Decay), "Decay",  "DECAY", 
+    NTS(Shifter_Threshold), "Threshold",  "THRESH", 
+    NTS(Shifter_Interval), "Interval",  "INT", 
+    NTS(Shifter_Shift), "Shift Down",  "DN", 
+    NTS(Shifter_Mode), "Mode",  "MODE", 
+    NTS(Shifter_Whammy), "Whammy",  "WHAMMY"
 };
 
 class Shifter : public Effect

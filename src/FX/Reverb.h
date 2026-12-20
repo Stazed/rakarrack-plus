@@ -50,18 +50,18 @@ enum Reverb_Index
     Reverb_Room
 };
 
-static const char *reverb_parameters[] = 
+static const std::string reverb_parameters[] = 
 {
-    strdup(NTS(Reverb_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Reverb_Pan).c_str()), "Panning",  "PAN", 
-    strdup(NTS(Reverb_Time).c_str()), "Time",  "TIME", 
-    strdup(NTS(Reverb_I_Delay).c_str()), "Initial Delay",  "IDEL", 
-    strdup(NTS(Reverb_Delay_FB).c_str()), "Initial Delay Feedback",  "IDELFB", 
-    strdup(NTS(Reverb_LPF).c_str()), "Lowpass Filter",  "LPF", 
-    strdup(NTS(Reverb_HPF).c_str()), "Highpass Filter",  "HPF", 
-    strdup(NTS(Reverb_Damp).c_str()), "Damping",  "DAMP", 
-    strdup(NTS(Reverb_Type).c_str()), "Type",  "TYPE", 
-    strdup(NTS(Reverb_Room).c_str()), "Room Size",  "RS"
+    NTS(Reverb_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Reverb_Pan), "Panning",  "PAN", 
+    NTS(Reverb_Time), "Time",  "TIME", 
+    NTS(Reverb_I_Delay), "Initial Delay",  "IDEL", 
+    NTS(Reverb_Delay_FB), "Initial Delay Feedback",  "IDELFB", 
+    NTS(Reverb_LPF), "Lowpass Filter",  "LPF", 
+    NTS(Reverb_HPF), "Highpass Filter",  "HPF", 
+    NTS(Reverb_Damp), "Damping",  "DAMP", 
+    NTS(Reverb_Type), "Type",  "TYPE", 
+    NTS(Reverb_Room), "Room Size",  "RS"
 };
 
 class Reverb : public Effect

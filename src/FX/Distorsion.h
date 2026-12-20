@@ -53,20 +53,20 @@ enum Dist_Index
     Dist_Suboctave
 };
 
-static const char *dist_parameters[] = 
+static const std::string dist_parameters[] = 
 {
-    strdup(NTS(Dist_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Dist_Pan).c_str()), "Panning",  "PAN", 
-    strdup(NTS(Dist_LR_Cross).c_str()), "Left/Right Crossover",  "LRCr", 
-    strdup(NTS(Dist_Drive).c_str()), "Drive",  "DRIVE", 
-    strdup(NTS(Dist_Level).c_str()), "Level",  "LEVEL", 
-    strdup(NTS(Dist_Type).c_str()), "Type",  "TYPE", 
-    strdup(NTS(Dist_Negate).c_str()), "Negate (Polarity Switch)",  "NEG", 
-    strdup(NTS(Dist_LPF).c_str()), "Lowpass Filter",  "LPF", 
-    strdup(NTS(Dist_HPF).c_str()), "Highpass Filter",  "HPF", 
-    strdup(NTS(Dist_Stereo).c_str()), "Stereo",  "STEREO", 
-    strdup(NTS(Dist_Prefilter).c_str()), "Prefilter",  "PREFILTER", 
-    strdup(NTS(Dist_Suboctave).c_str()), "Suboctave",  "OCT"
+    NTS(Dist_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Dist_Pan), "Panning",  "PAN", 
+    NTS(Dist_LR_Cross), "Left/Right Crossover",  "LRCr", 
+    NTS(Dist_Drive), "Drive",  "DRIVE", 
+    NTS(Dist_Level), "Level",  "LEVEL", 
+    NTS(Dist_Type), "Type",  "TYPE", 
+    NTS(Dist_Negate), "Negate (Polarity Switch)",  "NEG", 
+    NTS(Dist_LPF), "Lowpass Filter",  "LPF", 
+    NTS(Dist_HPF), "Highpass Filter",  "HPF", 
+    NTS(Dist_Stereo), "Stereo",  "STEREO", 
+    NTS(Dist_Prefilter), "Prefilter",  "PREFILTER", 
+    NTS(Dist_Suboctave), "Suboctave",  "OCT"
 };
 
 class Distorsion :public Effect

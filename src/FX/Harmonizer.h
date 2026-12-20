@@ -55,19 +55,19 @@ enum Harm_Index
     Harm_MIDI
 };
 
-static const char *harm_parameters[] = 
+static const std::string harm_parameters[] = 
 {
-    strdup(NTS(Harm_DryWet).c_str()), "Dry/Wet",  "DRYWET", 
-    strdup(NTS(Harm_Pan).c_str()), "Pan",  "PAN", 
-    strdup(NTS(Harm_Gain).c_str()), "Gain",  "GAIN", 
-    strdup(NTS(Harm_Interval).c_str()), "Interval",  "INT", 
-    strdup(NTS(Harm_Filter_Freq).c_str()), "Filter Frequency",  "FREQ", 
-    strdup(NTS(Harm_Select).c_str()), "Select Chord Mode",  "SELECT", 
-    strdup(NTS(Harm_Note).c_str()), "Note",  "NOTE", 
-    strdup(NTS(Harm_Chord).c_str()), "Chord",  "CHORD", 
-    strdup(NTS(Harm_Filter_Gain).c_str()), "Filter Gain",  "FGAIN", 
-    strdup(NTS(Harm_Filter_Q).c_str()), "Filter Q",  "FQ", 
-    strdup(NTS(Harm_MIDI).c_str()), "MIDI Mode",  "MIDI"
+    NTS(Harm_DryWet), "Dry/Wet",  "DRYWET", 
+    NTS(Harm_Pan), "Pan",  "PAN", 
+    NTS(Harm_Gain), "Gain",  "GAIN", 
+    NTS(Harm_Interval), "Interval",  "INT", 
+    NTS(Harm_Filter_Freq), "Filter Frequency",  "FREQ", 
+    NTS(Harm_Select), "Select Chord Mode",  "SELECT", 
+    NTS(Harm_Note), "Note",  "NOTE", 
+    NTS(Harm_Chord), "Chord",  "CHORD", 
+    NTS(Harm_Filter_Gain), "Filter Gain",  "FGAIN", 
+    NTS(Harm_Filter_Q), "Filter Q",  "FQ", 
+    NTS(Harm_MIDI), "MIDI Mode",  "MIDI"
 };
 
 class Harmonizer :public Effect

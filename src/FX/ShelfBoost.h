@@ -39,13 +39,13 @@ enum Shelf_Index
     Shelf_Level
 };
 
-static const char *shelf_parameters[] = 
+static const std::string shelf_parameters[] = 
 {
-    strdup(NTS(Shelf_Gain).c_str()), "Gain",  "GAIN", 
-    strdup(NTS(Shelf_Presence).c_str()), "Presence",  "PRES", 
-    strdup(NTS(Shelf_Tone).c_str()), "Tone",  "TONE", 
-    strdup(NTS(Shelf_Stereo).c_str()), "Stereo",  "STEREO", 
-    strdup(NTS(Shelf_Level).c_str()), "Level",  "LEVEL"
+    NTS(Shelf_Gain), "Gain",  "GAIN", 
+    NTS(Shelf_Presence), "Presence",  "PRES", 
+    NTS(Shelf_Tone), "Tone",  "TONE", 
+    NTS(Shelf_Stereo), "Stereo",  "STEREO", 
+    NTS(Shelf_Level), "Level",  "LEVEL"
 };
 
 class ShelfBoost : public Effect

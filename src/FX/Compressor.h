@@ -49,17 +49,17 @@ enum Compress_Index
     Compress_Peak
 };
 
-static const char *comp_parameters[] = 
+static const std::string comp_parameters[] = 
 {
-    strdup(NTS(Compress_Threshold).c_str()), "Threshold",  "THRESHOLD", 
-    strdup(NTS(Compress_Ratio).c_str()), "Ratio",  "RATIO", 
-    strdup(NTS(Compress_Output).c_str()), "Output Gain",  "OUTPUT", 
-    strdup(NTS(Compress_Attack).c_str()), "Attack Time",  "ATTACK", 
-    strdup(NTS(Compress_Release).c_str()), "Release Time",  "RELEASE", 
-    strdup(NTS(Compress_Auto_Out).c_str()), "Auto Output",  "AUTOOUT", 
-    strdup(NTS(Compress_Knee).c_str()), "Knee",  "KNEE", 
-    strdup(NTS(Compress_Stereo).c_str()), "Stereo",  "STEREO", 
-    strdup(NTS(Compress_Peak).c_str()), "Peak",  "PEAK"
+    NTS(Compress_Threshold), "Threshold",  "THRESHOLD", 
+    NTS(Compress_Ratio), "Ratio",  "RATIO", 
+    NTS(Compress_Output), "Output Gain",  "OUTPUT", 
+    NTS(Compress_Attack), "Attack Time",  "ATTACK", 
+    NTS(Compress_Release), "Release Time",  "RELEASE", 
+    NTS(Compress_Auto_Out), "Auto Output",  "AUTOOUT", 
+    NTS(Compress_Knee), "Knee",  "KNEE", 
+    NTS(Compress_Stereo), "Stereo",  "STEREO", 
+    NTS(Compress_Peak), "Peak",  "PEAK"
 };
 
 class Compressor : public Effect

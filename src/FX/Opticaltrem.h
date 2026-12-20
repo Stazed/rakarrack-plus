@@ -46,15 +46,15 @@ enum Optical_Index
     Optical_Invert
 };
 
-static const char *optical_parameters[] = 
+static const std::string optical_parameters[] = 
 {
-    strdup(NTS(Optical_Depth).c_str()), "Depth",  "DEPTH", 
-    strdup(NTS(Optical_LFO_Tempo).c_str()), "Tempo",  "TEMPO", 
-    strdup(NTS(Optical_LFO_Random).c_str()), "Randomness",  "RND", 
-    strdup(NTS(Optical_LFO_Type).c_str()), "LFO Type",  "TYPE", 
-    strdup(NTS(Optical_LFO_Stereo).c_str()), "LFO L/R Delay",  "STDF", 
-    strdup(NTS(Optical_Pan).c_str()), "Panning",  "PAN", 
-    strdup(NTS(Optical_Invert).c_str()), "Invert",  "INV"
+    NTS(Optical_Depth), "Depth",  "DEPTH", 
+    NTS(Optical_LFO_Tempo), "Tempo",  "TEMPO", 
+    NTS(Optical_LFO_Random), "Randomness",  "RND", 
+    NTS(Optical_LFO_Type), "LFO Type",  "TYPE", 
+    NTS(Optical_LFO_Stereo), "LFO L/R Delay",  "STDF", 
+    NTS(Optical_Pan), "Panning",  "PAN", 
+    NTS(Optical_Invert), "Invert",  "INV"
 };
 
 class Opticaltrem : public Effect

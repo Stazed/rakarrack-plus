@@ -37,10 +37,10 @@ enum Sustain_Index
     Sustain_Sustain
 };
 
-static const char *sus_parameters[] = 
+static const std::string sus_parameters[] = 
 {
-    strdup(NTS(Sustain_Gain).c_str()), "Gain",  "GAIN", 
-    strdup(NTS(Sustain_Sustain).c_str()), "Sustain",  "SUS"
+    NTS(Sustain_Gain), "Gain",  "GAIN", 
+    NTS(Sustain_Sustain), "Sustain",  "SUS"
 };
 
 class Sustainer : public Effect
