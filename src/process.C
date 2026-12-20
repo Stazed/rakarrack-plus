@@ -571,63 +571,66 @@ RKR::initialize_arrays()
 void
 RKR::put_order_in_rack()
 {
-    static const char *los_names[] =
+    static const std::string los_names[] =
     {
-        "AlienWah", strdup( NTS(EFX_ALIENWAH).c_str()), strdup( NTS(Type_Filters).c_str()),
-        "Analog Phaser", strdup( NTS(EFX_ANALOG_PHASER).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Arpie", strdup( NTS(EFX_ARPIE).c_str()), strdup( NTS(Type_Time).c_str()),
-        "Cabinet", strdup( NTS(EFX_CABINET).c_str()), strdup( NTS(Type_Emulation).c_str()),
-        "Chorus", strdup( NTS(EFX_CHORUS).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Coil Crafter", strdup( NTS(EFX_COILCRAFTER).c_str()), strdup( NTS(Type_Emulation).c_str()),
-        "CompBand", strdup( NTS(EFX_COMPBAND).c_str()), strdup( NTS(Type_Emulation).c_str()),
-        "Compressor", strdup( NTS(EFX_COMPRESSOR).c_str()), strdup( NTS(Type_Dynamics).c_str()),
-        "Convolotron", strdup( NTS(EFX_CONVOLOTRON).c_str()), strdup( NTS(Type_Emulation).c_str()),
-        "Derelict", strdup( NTS(EFX_DERELICT).c_str()), strdup( NTS(Type_Distortion).c_str()),
-        "DistBand", strdup( NTS(EFX_DISTBAND).c_str()), strdup( NTS(Type_Distortion).c_str()),
-        "Distortion", strdup( NTS(EFX_DISTORTION).c_str()), strdup( NTS(Type_Distortion).c_str()),
-        "Dual Flange", strdup( NTS(EFX_DUAL_FLANGE).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Echo", strdup( NTS(EFX_ECHO).c_str()), strdup( NTS(Type_Time).c_str()),
-        "Echotron", strdup( NTS(EFX_ECHOTRON).c_str()), strdup( NTS(Type_Time).c_str()),
-        "Echoverse", strdup( NTS(EFX_ECHOVERSE).c_str()), strdup( NTS(Type_Time).c_str()),
-        "EQ", strdup( NTS(EFX_EQ).c_str()), strdup( NTS(Type_Processing_and_EQ).c_str()),
-        "Exciter", strdup( NTS(EFX_EXCITER).c_str()), strdup( NTS(Type_Processing_and_EQ).c_str()),
-        "Expander", strdup( NTS(EFX_EXPANDER).c_str()), strdup( NTS(Type_Dynamics).c_str()),
-        "Flanger", strdup( NTS(EFX_FLANGER).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Harmonizer", strdup( NTS(EFX_HARMONIZER).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "Infinity", strdup( NTS(EFX_INFINITY).c_str()), strdup( NTS(Type_Filters).c_str()),
-        "Looper", strdup( NTS(EFX_LOOPER).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "MusicalDelay", strdup( NTS(EFX_MUSICAL_DELAY).c_str()), strdup( NTS(Type_Time).c_str()),
-        "MuTroMojo", strdup( NTS(EFX_MUTROMOJO).c_str()), strdup( NTS(Type_Filters).c_str()),
-        "NoiseGate", strdup( NTS(EFX_NOISEGATE).c_str()), strdup( NTS(Type_Dynamics).c_str()),
-        "Opticaltrem", strdup( NTS(EFX_OPTICALTREM).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Overdrive", strdup( NTS(EFX_OVERDRIVE).c_str()), strdup( NTS(Type_Distortion).c_str()),
-        "Pan", strdup( NTS(EFX_PAN).c_str()), strdup( NTS(Type_Processing_and_EQ).c_str()),
-        "Parametric EQ", strdup( NTS(EFX_PARAMETRIC).c_str()), strdup( NTS(Type_Processing_and_EQ).c_str()),
-        "Phaser", strdup( NTS(EFX_PHASER).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "ResSolution", strdup( NTS(EFX_RESSOLUTION).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Reverb", strdup( NTS(EFX_REVERB).c_str()), strdup( NTS(Type_Time).c_str()),
-        "Reverbtron", strdup( NTS(EFX_REVERBTRON).c_str()), strdup( NTS(Type_Time).c_str()),
-        "Ring", strdup( NTS(EFX_RING).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "Sequence", strdup( NTS(EFX_SEQUENCE).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "ShelfBoost", strdup( NTS(EFX_SHELFBOOST).c_str()), strdup( NTS(Type_Processing_and_EQ).c_str()),
-        "Shifter", strdup( NTS(EFX_SHIFTER).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "Shuffle", strdup( NTS(EFX_SHUFFLE).c_str()), strdup( NTS(Type_Processing_and_EQ).c_str()),
-        "StereoHarm", strdup( NTS(EFX_STEREOHARM).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "StompBox", strdup( NTS(EFX_STOMPBOX).c_str()), strdup( NTS(Type_Distortion_and_Emulation).c_str()),
-        "Sustainer", strdup( NTS(EFX_SUSTAINER).c_str()), strdup( NTS(Type_Dynamics).c_str()),
-        "Synthfilter", strdup( NTS(EFX_SYNTHFILTER).c_str()), strdup( NTS(Type_Filters).c_str()),
-        "Valve", strdup( NTS(EFX_VALVE).c_str()), strdup( NTS(Type_Distortion_and_Emulation).c_str()),
-        "VaryBand", strdup( NTS(EFX_VARYBAND).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Vibe", strdup( NTS(EFX_VIBE).c_str()), strdup( NTS(Type_Modulation).c_str()),
-        "Vocoder", strdup( NTS(EFX_VOCODER).c_str()), strdup( NTS(Type_Synthesis).c_str()),
-        "WahWah", strdup( NTS(EFX_WAHWAH).c_str()), strdup( NTS(Type_Filters).c_str())
+        "AlienWah", NTS(EFX_ALIENWAH), NTS(Type_Filters),
+        "Analog Phaser", NTS(EFX_ANALOG_PHASER), NTS(Type_Modulation),
+        "Arpie", NTS(EFX_ARPIE), NTS(Type_Time),
+        "Cabinet", NTS(EFX_CABINET), NTS(Type_Emulation),
+        "Chorus", NTS(EFX_CHORUS), NTS(Type_Modulation),
+        "Coil Crafter", NTS(EFX_COILCRAFTER), NTS(Type_Emulation),
+        "CompBand", NTS(EFX_COMPBAND), NTS(Type_Emulation),
+        "Compressor", NTS(EFX_COMPRESSOR), NTS(Type_Dynamics),
+        "Convolotron", NTS(EFX_CONVOLOTRON), NTS(Type_Emulation),
+        "Derelict", NTS(EFX_DERELICT), NTS(Type_Distortion),
+        "DistBand", NTS(EFX_DISTBAND), NTS(Type_Distortion),
+        "Distortion", NTS(EFX_DISTORTION), NTS(Type_Distortion),
+        "Dual Flange", NTS(EFX_DUAL_FLANGE), NTS(Type_Modulation),
+        "Echo", NTS(EFX_ECHO), NTS(Type_Time),
+        "Echotron", NTS(EFX_ECHOTRON), NTS(Type_Time),
+        "Echoverse", NTS(EFX_ECHOVERSE), NTS(Type_Time),
+        "EQ", NTS(EFX_EQ), NTS(Type_Processing_and_EQ),
+        "Exciter", NTS(EFX_EXCITER), NTS(Type_Processing_and_EQ),
+        "Expander", NTS(EFX_EXPANDER), NTS(Type_Dynamics),
+        "Flanger", NTS(EFX_FLANGER), NTS(Type_Modulation),
+        "Harmonizer", NTS(EFX_HARMONIZER), NTS(Type_Synthesis),
+        "Infinity", NTS(EFX_INFINITY), NTS(Type_Filters),
+        "Looper", NTS(EFX_LOOPER), NTS(Type_Synthesis),
+        "MusicalDelay", NTS(EFX_MUSICAL_DELAY), NTS(Type_Time),
+        "MuTroMojo", NTS(EFX_MUTROMOJO), NTS(Type_Filters),
+        "NoiseGate", NTS(EFX_NOISEGATE), NTS(Type_Dynamics),
+        "Opticaltrem", NTS(EFX_OPTICALTREM), NTS(Type_Modulation),
+        "Overdrive", NTS(EFX_OVERDRIVE), NTS(Type_Distortion),
+        "Pan", NTS(EFX_PAN), NTS(Type_Processing_and_EQ),
+        "Parametric EQ", NTS(EFX_PARAMETRIC), NTS(Type_Processing_and_EQ),
+        "Phaser", NTS(EFX_PHASER), NTS(Type_Modulation),
+        "ResSolution", NTS(EFX_RESSOLUTION), NTS(Type_Modulation),
+        "Reverb", NTS(EFX_REVERB), NTS(Type_Time),
+        "Reverbtron", NTS(EFX_REVERBTRON), NTS(Type_Time),
+        "Ring", NTS(EFX_RING), NTS(Type_Synthesis),
+        "Sequence", NTS(EFX_SEQUENCE), NTS(Type_Synthesis),
+        "ShelfBoost", NTS(EFX_SHELFBOOST), NTS(Type_Processing_and_EQ),
+        "Shifter", NTS(EFX_SHIFTER), NTS(Type_Synthesis),
+        "Shuffle", NTS(EFX_SHUFFLE), NTS(Type_Processing_and_EQ),
+        "StereoHarm", NTS(EFX_STEREOHARM), NTS(Type_Synthesis),
+        "StompBox", NTS(EFX_STOMPBOX), NTS(Type_Distortion_and_Emulation),
+        "Sustainer", NTS(EFX_SUSTAINER), NTS(Type_Dynamics),
+        "Synthfilter", NTS(EFX_SYNTHFILTER), NTS(Type_Filters),
+        "Valve", NTS(EFX_VALVE), NTS(Type_Distortion_and_Emulation),
+        "VaryBand", NTS(EFX_VARYBAND), NTS(Type_Modulation),
+        "Vibe", NTS(EFX_VIBE), NTS(Type_Modulation),
+        "Vocoder", NTS(EFX_VOCODER), NTS(Type_Synthesis),
+        "WahWah", NTS(EFX_WAHWAH), NTS(Type_Filters)
     };
 
     for (int i = 0; i < EFX_NUMBER_EFFECTS * 3; i += 3)
     {
-        RKRP::strlcpy(efx_names[i / 3].Nom, los_names[i], sizeof(efx_names[i / 3].Nom));
-        sscanf(los_names[i + 1], "%d", &efx_names[i / 3].Pos);
-        sscanf(los_names[i + 2], "%d", &efx_names[i / 3].Type);
+        RKRP::strlcpy(efx_names[i / 3].Nom,
+                      los_names[i].c_str(),
+                      sizeof(efx_names[i / 3].Nom));
+
+        sscanf(los_names[i + 1].c_str(), "%d", &efx_names[i / 3].Pos);
+        sscanf(los_names[i + 2].c_str(), "%d", &efx_names[i / 3].Type);
     }
 }
 
