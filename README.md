@@ -71,25 +71,25 @@ To remove:
 ```
 Carla presets can be generated and installed by setting the "BUILD_CARLA_PRESETS"
 flag (OFF by default). Use:
-
+```bash
     cmake -DBUILD_CARLA_PRESETS=ON ..
-
+```
 To disable LV2 effects, set "BUILD_LV2_EFFECTS" to OFF:
-
+```bash
     cmake -DBUILD_LV2_EFFECTS=OFF ..
-    
+```
 To disable standalone build, set "BUILD_RPLUS_STANDALONE" to OFF:
-
+```bash
     cmake -DBUILD_RPLUS_STANDALONE=OFF ..
-
+```
 To disable NTK embedded LV2 build set "BUILD_RPLUS_LV2" to OFF:
-
+```bash
     cmake -DBUILD_RPLUS_LV2=OFF ..
-
-To enable NTK standalone build set "ENABLE_NTK" to ON:
-
-    cmake -DENABLE_NTK=ON ..
-
+```
+To enable NTK standalone build set "StandaloneGuiModule" to ntk:
+```bash
+    cmake -StandaloneGuiModule=ntk ..
+```
 Rakarrack-plus-1.4.0
 --------------------
 Additional features, enhancements:
