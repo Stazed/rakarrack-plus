@@ -324,7 +324,7 @@ RKR::export_to_nsm_mixer(const std::string &filename)
     // End effect modules & parameters
 
     // More defaults modules
-    s_buf = "\tGain_Module 0x4 create :parameter_values \"0.000000:0.000000\" :is_default 1 :chain 0x2 :active 1\n";
+    s_buf = "\tGain_Module 0x4 create :parameter_values \"0.000000:0.000000:0.000000\" :is_default 1 :chain 0x2 :active 1\n";
     fputs(s_buf.c_str(), fn);
 
     s_buf = "\tMeter_Module 0x5 create :is_default 1 :chain 0x2 :active 1\n";
@@ -333,7 +333,7 @@ RKR::export_to_nsm_mixer(const std::string &filename)
     s_buf = "\tJACK_Module 0x6 create :parameter_values \"2.000000:0.000000\" :is_default 1 :chain 0x2 :active 1\n";
     fputs(s_buf.c_str(), fn);
 
-    s_buf = "}\n\n";
+    s_buf = "}\n";
     fputs(s_buf.c_str(), fn);
 
     fclose(fn);
