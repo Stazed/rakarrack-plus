@@ -1215,8 +1215,6 @@ RKR::LV2_restore_preferences(const std::string &s_buf)
     memset(buf, 0, sizeof (buf));
     memcpy(buf, segments[PREFS_TAP_TEMPO].c_str(), segments[PREFS_TAP_TEMPO].size());
     sscanf(buf, "%d,%d,%d\n", &Config.TapTempo_On_Off, &Config.Tap_Selection, &Config.Tap_SetValue);
-
-    //s_buf += std::to_string(Tap_TempoSet);    // FIXME check
     // End Main window
 
     // ************** Window Sizes *****************
