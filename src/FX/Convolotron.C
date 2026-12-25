@@ -622,7 +622,16 @@ Convolotron::setfile(int value)
             if (!M_Resample->prepare_ratio(sr_ratio))
             {
                 // e.g. ratio outside zita's 1/16..64 range; report/handle as
-                // the project normally does for a bad file.
+                real_len = 1;
+                length = 1;
+                rbuf[0] = 1.0f;
+                process_rbuf();
+#ifdef LV2_SUPPORT
+                fprintf(stderr, "Convolotron - prepare_ratio failed = %s\n", Filename);
+#else
+                global_error_number = 1;
+#endif
+                return 0;
             }
 
             M_Resample->cleanup();   // start from a clean state for this file
