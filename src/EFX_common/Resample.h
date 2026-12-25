@@ -82,9 +82,11 @@ public:
     void out(float *inl, float *inr, float *outl, float *outr, int frames, double ratio);
     void mono_out(float *inl, float *outl, int frames, double ratio, int o_frames);
 
+    // Create the ZITA resampler for this ratio before audio processing starts.
+    // Must be called from non-real-time setup code.
+    bool prepare_ratio(double ratio);
+
     // ratio Equal to output_sample_rate / input_sample_rate.
-
-
     SRC_DATA srcinfor;
     SRC_DATA srcinfol;
 
@@ -115,16 +117,18 @@ private:
 
     // once true, we will never call setup() again (prevents setup on audio thread)
     bool _rt_started;
+    bool _prepared;     // prepare_ratio() succeeded; out() never creates
 
     // protects pool creation (intended for non-RT only)
     mutable std::mutex _pool_mtx;
 
     static std::vector<double> _build_std_ratios();
-    static double _ratio_tol_from_frames(int frames);
     double _snap_to_std_ratio(double ratio, int frames) const;
-
     ZitaPair* _find_existing(double ratio, double tol) const;
+    ZitaPair* _find_nearest(double ratio) const;
+    ZitaPair* _create_pair_locked(double ratio);
     ZitaPair* _get_or_create(double ratio);
+    ZitaPair* _acquire_pair(double use_ratio, int frames);
     void _reset_pair(ZitaPair* p);
 #else
      SRC_STATE *statel;

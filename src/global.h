@@ -37,6 +37,14 @@
 #include <stdlib.h>
 #include <sstream>  // NTS
 
+// Debug logging / asserts for unexpected ratios.
+// Enabled in debug builds if RESAMPLE_DEBUG is defined.
+#if defined(RESAMPLE_DEBUG)
+  #define RESAMPLE_ZITA_DEBUG 1
+#else
+  #define RESAMPLE_ZITA_DEBUG 0
+#endif
+
 // un-comment to activate stress test - to toggle stress testing, middle mouse click
 // the random button. This should only be activated for testing purposes.
 //#define STRESS_TEST_CHECK 1
