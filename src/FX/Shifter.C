@@ -24,7 +24,7 @@
 
  */
 
-
+#include <cassert>
 #include "Shifter.h"
 
 Shifter::Shifter(long int Quality, int DS, int uq, int dq,
@@ -77,6 +77,21 @@ Shifter::Shifter(long int Quality, int DS, int uq, int dq,
 
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq);
+    if (DS_state != 0)
+    {
+        const double ratio = static_cast<double>(nRATIO);
+
+        if (!U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "Shifter: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
 
     PS = new PitchShifter(window, hq, nfSAMPLE_RATE);
     PS->ratio = 1.0f;
@@ -359,6 +374,8 @@ Shifter::adjust(int DS, double SAMPLE_RATE)
     }
 
     nPERIOD = lrintf((float) PERIOD * nRATIO);
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) PERIOD;
     u_down = (double) PERIOD / (double) nPERIOD;
 }

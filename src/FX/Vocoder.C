@@ -25,6 +25,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <cassert>
 #include "Vocoder.h"
 
 Vocoder::Vocoder(float *auxresampled_, int bands, int DS, int uq, int dq,
@@ -100,6 +101,23 @@ Vocoder::Vocoder(float *auxresampled_, int bands, int DS, int uq, int dq,
     A_Resample = new Resample(uq);
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq);
+    if (DS_state != 0)
+    {
+        const double ratio = static_cast<double>(nRATIO);
+
+        // A_Resample: mono aux input, up-sampled with the same ratio as U.
+        if (!A_Resample->prepare_ratio(ratio) ||
+            !U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "Vocoder: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
 
     setbands(VOC_BANDS, 200.0f, 4000.0f);
     init_filters();
@@ -404,6 +422,8 @@ Vocoder::adjust(int DS, double SAMPLE_RATE)
 
     ncSAMPLE_RATE = 1.0f / nfSAMPLE_RATE;
     nPERIOD = lrintf((float) PERIOD * nRATIO);
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) PERIOD;
     u_down = (double) PERIOD / (double) nPERIOD;
 }

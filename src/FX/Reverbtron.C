@@ -25,6 +25,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <cassert>
 #include "Reverbtron.h"
 #include "../strlcpy.h"
 
@@ -120,6 +121,21 @@ Reverbtron::Reverbtron(int DS, int uq, int dq,
 
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq);  //Downsample, uses sinc interpolation for bandlimiting to avoid aliasing
+    if (DS_state != 0)
+    {
+        const double ratio = static_cast<double>(nRATIO);
+
+        if (!U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "Reverbtron: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
 
     Reverbtron::setpreset(Ppreset);
     Reverbtron::cleanup();
@@ -1030,8 +1046,9 @@ Reverbtron::adjust(int DS, double fSAMPLE_RATE)
         nfSAMPLE_RATE = 4000.0f;
         break;
     }
-
     nPERIOD = lrintf((float) PERIOD * nRATIO);
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) PERIOD;
     u_down = (double) PERIOD / (double) nPERIOD;
 }

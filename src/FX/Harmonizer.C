@@ -24,7 +24,7 @@
 
  */
 
-
+#include <cassert>
 #include "Harmonizer.h"
 
 Harmonizer::Harmonizer(long int Quality, int DS, int uq, int dq,
@@ -72,6 +72,22 @@ Harmonizer::Harmonizer(long int Quality, int DS, int uq, int dq,
 
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq);
+    if (DS_state != 0)
+    {
+        // Nominal internal/host rate ratio (no nRATIO member in Harmonizer).
+        const double ratio = static_cast<double>(nSAMPLE_RATE) / sample_rate;
+
+        if (!U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "Harmonizer: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
 
     PS = new PitchShifter(window, hq, nfSAMPLE_RATE);
     PS->ratio = 1.0f;
@@ -543,6 +559,8 @@ Harmonizer::adjust(int DS, uint32_t period)
         window = 256;
         break;
     }
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) period;
     u_down = (double) period / (double) nPERIOD;
 }

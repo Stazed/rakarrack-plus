@@ -24,7 +24,7 @@
 
  */
 
-
+#include <cassert>
 #include "StereoHarm.h"
 
 StereoHarm::StereoHarm(long int Quality, int DS, int uq, int dq,
@@ -80,6 +80,21 @@ StereoHarm::StereoHarm(long int Quality, int DS, int uq, int dq,
 
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq);
+    if (DS_state != 0)
+    {
+       const double ratio = static_cast<double>(nRATIO);
+
+        if (!U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "StereoHarm: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
 
     PSl = new PitchShifter(window, hq, nfSAMPLE_RATE);
     PSl->ratio = 1.0f;
@@ -639,6 +654,8 @@ StereoHarm::adjust(int DS, uint32_t period)
     }
 
     nPERIOD = lrintf(PERIOD * nRATIO);
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) period;
     u_down = (double) period / (double) nPERIOD;
 }

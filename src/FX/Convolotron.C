@@ -26,6 +26,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <vector>
+#include <cassert>
 #include "Convolotron.h"
 
 Convolotron::Convolotron(int DS, int uq, int dq, double sample_rate, uint16_t intermediate_bufsize) :
@@ -100,7 +101,22 @@ Convolotron::Convolotron(int DS, int uq, int dq, double sample_rate, uint16_t in
     M_Resample = new Resample(0);
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq); //Downsample, uses sinc interpolation for bandlimiting to avoid aliasing
-    
+    if (DS_state != 0)
+    {
+        const double ratio = static_cast<double>(nSAMPLE_RATE) / sample_rate;
+
+        if (!U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "Convolotron: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
+
     Convolotron::setpreset(Ppreset);
     Convolotron::cleanup();
 };
@@ -404,7 +420,8 @@ Convolotron::adjust(int DS, uint32_t period)
         nfSAMPLE_RATE = 4000.0f;
         break;
     }
-    
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) period;
     u_down = (double) period / (double) nPERIOD;
 }
@@ -598,7 +615,19 @@ Convolotron::setfile(int value)
     if (sfinfo.samplerate != (int) nSAMPLE_RATE)
     {
         sr_ratio = (double) nSAMPLE_RATE / ((double) sfinfo.samplerate);
-        M_Resample->mono_out(buf, rbuf, real_len, sr_ratio, lrint((double) real_len * sr_ratio));
+        
+        if (sr_ratio != 1.0)
+        {
+            // Non-RT (file load): safe to create a pair for this file's ratio.
+            if (!M_Resample->prepare_ratio(sr_ratio))
+            {
+                // e.g. ratio outside zita's 1/16..64 range; report/handle as
+                // the project normally does for a bad file.
+            }
+
+            M_Resample->cleanup();   // start from a clean state for this file
+            M_Resample->mono_out(buf, rbuf, real_len, sr_ratio, lrint((double) real_len * sr_ratio));
+        }
         real_len = lrintf((float) real_len * (float) sr_ratio);
     }
     else

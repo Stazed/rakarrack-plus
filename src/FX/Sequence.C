@@ -24,6 +24,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <cassert>
 #include "Sequence.h"
 #include <time.h>
 #include "../EFX_common/f_sin.h"
@@ -109,6 +110,21 @@ Sequence::Sequence(long int Quality, int DS, int uq, int dq,
 
     U_Resample = new Resample(uq);
     D_Resample = new Resample(dq);
+    if (DS_state != 0)
+    {
+        const double ratio = static_cast<double>(nRATIO);
+
+        if (!U_Resample->prepare_ratio(ratio) ||
+            !D_Resample->prepare_ratio(1.0 / ratio))
+        {
+            // Not fatal: Resample falls back to creating the pair on the
+            // first run() (legacy path), at the cost of RT allocation.
+#if RESAMPLE_ZITA_DEBUG
+            fprintf(stderr, "Sequence: Resample prepare_ratio() failed\n");
+            assert(false);
+#endif
+        }
+    }
 
     filterl->setmix(1, 0.33f, -1.0f, 0.25f);
     filterr->setmix(1, 0.33f, -1.0f, 0.25f);
@@ -1203,6 +1219,8 @@ Sequence::adjust(int DS, double SAMPLE_RATE)
     }
 
     nPERIOD = lrintf((float) PERIOD * nRATIO);
+    if (nPERIOD < 1)
+        nPERIOD = 1;
     u_up = (double) nPERIOD / (double) PERIOD;
     u_down = (double) PERIOD / (double) nPERIOD;
 }
