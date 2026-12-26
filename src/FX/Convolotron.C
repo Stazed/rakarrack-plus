@@ -615,28 +615,7 @@ Convolotron::setfile(int value)
     if (sfinfo.samplerate != (int) nSAMPLE_RATE)
     {
         sr_ratio = (double) nSAMPLE_RATE / ((double) sfinfo.samplerate);
-        
-        if (sr_ratio != 1.0)
-        {
-            // Non-RT (file load): safe to create a pair for this file's ratio.
-            if (!M_Resample->prepare_ratio(sr_ratio))
-            {
-                // e.g. ratio outside zita's 1/16..64 range; report/handle as
-                real_len = 1;
-                length = 1;
-                rbuf[0] = 1.0f;
-                process_rbuf();
-#ifdef LV2_SUPPORT
-                fprintf(stderr, "Convolotron - prepare_ratio failed = %s\n", Filename);
-#else
-                global_error_number = 1;
-#endif
-                return 0;
-            }
-
-            M_Resample->cleanup();   // start from a clean state for this file
-            M_Resample->mono_out(buf, rbuf, real_len, sr_ratio, lrint((double) real_len * sr_ratio));
-        }
+        M_Resample->mono_out(buf, rbuf, real_len, sr_ratio, lrint((double) real_len * sr_ratio));
         real_len = lrintf((float) real_len * (float) sr_ratio);
     }
     else
